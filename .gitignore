@@ -15,5 +15,5 @@ __pycache__/
 ProjetoFinal_DI*.docx
 ~$*.docx
 
-# Configuração local do Claude Code (servidor de prévia)
+# Configuração local do editor
 .claude/
