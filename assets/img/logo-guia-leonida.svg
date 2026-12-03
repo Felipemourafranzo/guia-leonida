@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
-  <title>Guia Leonida</title>
-  <defs>
-    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe8a3"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff4fa3"/>
-    </linearGradient>
-  </defs>
-  <path fill="url(#sol)" d="M20 2a18 18 0 0 1 18 18H2A18 18 0 0 1 20 2zM2.4 23h35.2a18 18 0 0 1-.7 3H3.1a18 18 0 0 1-.7-3zm2.2 6h30.8a18 18 0 0 1-1.6 2.6H6.2A18 18 0 0 1 4.6 29zm4.4 5.4h22a18 18 0 0 1-22 0z"/>
-</svg>

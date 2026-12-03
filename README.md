@@ -61,31 +61,33 @@ paradas em sequência), fonte para dislexia, mais espaçamento e sublinhar links
 | **JavaScript puro** (sem framework) | Busca, carrossel, formulário, login, tema, painel e mapa com zoom | Sem etapa de build: funciona abrindo o arquivo, num servidor simples ou no GitHub Pages |
 | **GSAP 3.15.0 + ScrollTrigger** e **Lenis 1.3.27** (jsDelivr, versões fixas e SRI) | Cenas ligadas à rolagem e rolagem suave (`js/cenas.js`) | É o par de bibliotecas mais usado para esse tipo de narrativa por rolagem. Só ligam sem "Reduzir animações" e sem `prefers-reduced-motion`; o conteúdo nunca depende delas |
 | **Google Fonts** | Big Shoulders Display (títulos), Inter (texto) e Atkinson Hyperlegible (opção para dislexia) | Big Shoulders é uma condensada livre de desenho art déco, parecida com a tipografia da Rockstar sem ser a dela; Anton também foi testada (protótipo) e ficou de fora por ter um peso só |
-| **Python + Pillow + ffmpeg** (só nas ferramentas) | `tools/processar_kit.py`, `tools/folha_de_contato.py`, `tools/contraste.py` | Converte o kit de mídia oficial para WebP, recorta o logo, extrai os quadros da cena de vídeo e calcula o contraste pela fórmula da WCAG |
-| **Node + Google Chrome headless** (só nas ferramentas) | `tools/prints.mjs` | Prints do relatório, axe-core, rolagem horizontal e medidas de carregamento sem instalar nada |
 
 **Por que não há build:** o enunciado pede um site simples de publicar e avaliar. Sem npm, bundler nem
 framework, qualquer pessoa abre o `index.html` e vê o site funcionando.
 
+Durante a construção também usei scripts em Python (Pillow e ffmpeg) para converter as imagens oficiais e
+calcular o contraste, e em Node para tirar prints e rodar o axe-core. Eles não fazem parte do site e
+saíram do repositório; continuam no histórico do Git.
+
 ## 3. Estrutura de pastas
 
 ```
-guiaGta6/
+guia-leonida/
 ├── index.html              Início
 ├── guia.html               Catálogo com busca e abas
 ├── mapa.html               Regiões de Leonida
 ├── checklist.html          Checklist de progresso e favoritos
 ├── contato.html            Formulário de contato
 ├── login.html              Login e cadastro (simulados)
-├── acessibilidade.html     Painel e declaração de acessibilidade
+├── acessibilidade.html     Declaração de acessibilidade
 ├── css/
-│   ├── themes.css          Paleta (tokens) dos modos escuro, claro e alto contraste + ligação com o Bootstrap
+│   ├── themes.css          Cores dos modos escuro, claro e alto contraste + ligação com o Bootstrap
 │   ├── style.css           Componentes, layout e classes de acessibilidade
 │   └── cenas.css           Cenas da página inicial (com e sem movimento)
 ├── js/
 │   ├── theme.js            Tema claro/escuro (carregado no <head> para evitar "flash")
 │   ├── main.js             Utilidades comuns, anúncios aria-live, toasts, "Já disponível" e novidades
-│   ├── cenas.js            Cabeçalho, rolagem suave, abertura, cena de vídeo, tour, paralaxe e faixa de destaques
+│   ├── cenas.js            Cabeçalho, rolagem suave, abertura, cenas de vídeo, tour, paralaxe e faixa de destaques
 │   ├── mapa.js             Pôster do mapa com zoom, arraste, teclado e cartões-postais
 │   ├── a11y.js             Painel de acessibilidade
 │   ├── auth.js             Login/cadastro simulados, favoritos e checklist por usuário
@@ -94,22 +96,10 @@ guiaGta6/
 │   ├── carousel.js         Carrossel acessível
 │   ├── form.js             Validação acessível dos formulários
 │   └── checklist.js        Checklist e barra de progresso
-├── assets/
-│   ├── img/jogo/           Imagens oficiais em WebP + manifesto.json (origem e alt de cada uma)
-│   ├── img/IMAGENS.md      De onde veio cada imagem, com o texto alternativo
-│   └── cenas/lucia/        Quadros da cena de vídeo (1280 e 720 px)
-├── data/README.md          Explica por que os dados estão em js/data.js
-├── docs/
-│   ├── contraste.md        Tabela de contraste gerada pelo script
-│   ├── auditoria-acessibilidade.md   Resultado do axe-core e dos testes manuais
-│   ├── relatorio-rascunho.md         Rascunho do relatório (Partes A a E e apêndice)
-│   ├── folha-de-contato-kit.html     Folha de contato do kit oficial (para escolher as imagens)
-│   └── prints/             Capturas de tela para o relatório
-└── tools/
-    ├── contraste.py        Calcula a razão de contraste (WCAG) e gera docs/contraste.md
-    ├── processar_kit.py    Converte o kit de mídia oficial (WebP, logo, quadros da cena)
-    ├── folha_de_contato.py Gera a folha de contato
-    └── prints.mjs          Prints, axe-core e medidas com o Chrome headless
+└── assets/
+    ├── img/favicon.svg     Ícone da aba
+    ├── img/jogo/           Imagens oficiais em WebP
+    └── cenas/              Quadros das cenas de vídeo da Lucia e do Jason (1280 e 720 px)
 ```
 
 ## 4. Como rodar localmente
@@ -126,24 +116,6 @@ python -m http.server 8000
 
 Depois abra <http://localhost:8000>. Outra opção é usar a extensão **Live Server** do VS Code
 (botão direito no `index.html` → *Open with Live Server*).
-
-**Regenerar a tabela de contraste** (depois de mudar alguma cor):
-
-```bash
-python tools/contraste.py
-```
-
-**Tirar um print e rodar o axe-core** (com o site servido na porta 8000):
-
-```bash
-node tools/prints.mjs http://localhost:8000/index.html 1440x900 print.jpg ".tour@0.3" --axe --medir
-```
-
-**Reprocessar o kit oficial** (baixe os ZIPs de <https://www.rockstargames.com/VI/media> e descompacte numa pasta):
-
-```bash
-python3 tools/processar_kit.py ~/caminho/do/kit
-```
 
 ## 5. Como publicar no GitHub e ativar o GitHub Pages
 
@@ -172,7 +144,9 @@ subpasta do GitHub Pages sem nenhuma configuração extra.
 
 ## 6. Passo a passo da construção (diário de desenvolvimento)
 
-Cada etapa virou um ou mais commits. O histórico completo está em `git log --oneline`.
+Cada etapa virou um ou mais commits. O histórico completo está em `git log --oneline`. Os scripts
+(`tools/`) e os prints (`docs/`) citados abaixo foram usados durante a construção e depois saíram do
+repositório; continuam no histórico do Git.
 
 ### Etapa 0: pesquisa e planejamento
 - Leitura do enunciado (`ProjetoFinal_DI.docx`) e lista dos requisitos obrigatórios.
@@ -351,8 +325,7 @@ Redesign de novembro de 2026, depois do lançamento, inspirado no site oficial d
 
 ## 8. Acessibilidade
 
-Meta: **WCAG 2.2 nível AA**. Resumo do que foi aplicado (detalhes em `acessibilidade.html` e em
-`docs/auditoria-acessibilidade.md`):
+Meta: **WCAG 2.2 nível AA**. Resumo do que foi aplicado (detalhes em `acessibilidade.html`):
 
 - `lang="pt-BR"`, link "Pular para o conteúdo", landmarks e títulos em ordem.
 - Foco visível de 3px em tudo; o site inteiro funciona pelo teclado.
@@ -389,20 +362,19 @@ Todo o conteúdo está em `js/data.js`, e cada item tem o campo `fonte` com tít
 atualizada em **25/11/2026**, seis dias depois do lançamento, com o Newswire da Rockstar (lançamento,
 pré-carga de até 212 GB, rádios, álbum), o pôster oficial do mapa e as legendas oficiais das capturas da
 Ultimate Edition e do Pacote Vintage Vice City (nomes dos veículos). Nenhum item ficou "a confirmar": o
-que não foi divulgado tem `status: "sem-confirmacao"` e a data da checagem. As referências completas, em formato ABNT, estão em
-`docs/relatorio-rascunho.md` (Parte D).
+que não foi divulgado tem `status: "sem-confirmacao"` e a data da checagem. As referências completas, em formato ABNT, estão
+na Parte D do relatório.
 
 ## 11. Créditos
 
 - Desenvolvimento: **Felipe Moura Franzo**, disciplina Desenvolvimento de Interfaces (2/2026).
-- Assistência de IA: Claude Opus 5.5 (Anthropic), via Claude Code. O uso está descrito na Parte D do
-  relatório.
+- Assistência de IA: Claude (Anthropic), usado como assistente na pesquisa, no código e nos textos,
+  como descrito na Parte D do relatório.
 - [Bootstrap](https://getbootstrap.com/) e [Bootstrap Icons](https://icons.getbootstrap.com/) (licença MIT).
 - [GSAP](https://gsap.com/) (licença padrão da GreenSock, gratuita) e [Lenis](https://lenis.darkroom.engineering/) (MIT).
 - Fontes: [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display),
   [Inter](https://fonts.google.com/specimen/Inter) e
   [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible) (SIL Open Font License).
 - Imagens, pôster do mapa, logo de GTA VI e quadros de vídeo: © Rockstar Games, do kit de mídia oficial
-  (<https://www.rockstargames.com/VI/media>), em uso não comercial e acadêmico. Origem de cada arquivo em
-  `assets/img/IMAGENS.md`.
+  (<https://www.rockstargames.com/VI/media>), em uso não comercial e acadêmico.
 - Grand Theft Auto VI, personagens e lugares: © Rockstar Games / Take-Two Interactive. Site sem afiliação.
